@@ -23,7 +23,13 @@ class Dashboard {
         (SELECT COALESCE(SUM(total), 0) FROM orders WHERE DATE(created_at) = CURDATE() AND status = 'completed') AS todayRevenue,
         (SELECT COUNT(id) FROM orders ${whereClause}) AS totalOrders,
         (SELECT COUNT(id) FROM users ${whereClause}) AS totalCustomers,
-        (SELECT COUNT(id) FROM inventories WHERE quantity <= 10) AS lowStock
+        (SELECT COUNT(*) FROM (
+          SELECT pv.product_id
+          FROM product_variants pv
+          LEFT JOIN inventories i ON i.variant_id = pv.id
+          GROUP BY pv.product_id
+          HAVING COALESCE(SUM(i.quantity), 0) < 10
+        ) AS low_stock_products) AS lowStock
     `;
     const [rows] = await db.query(sql, [...params, ...params, ...params]);
     return rows[0];

@@ -215,7 +215,7 @@ function Dashboard() {
             </div>
           </div>
           <div className="mt-4 flex items-center text-sm font-bold text-orange-600">
-            <span>Sản phẩm sắp/đã hết hàng</span>
+            <span>Sản phẩm có tổng tồn các phiên bản dưới 10</span>
           </div>
         </div>
       </div>
